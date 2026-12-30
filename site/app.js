@@ -52,7 +52,7 @@ if (D) {
       d.fotos.forEach(f => { const b = el('button', { className: 'mini' }, el('img', { src: f.mini, alt: f.leg, loading: 'lazy' })); b.dataset.foto = f.src; b.dataset.leg = f.leg; tira.append(b); });
       ficha.append(tira);
     }
-    if (d.total) ficha.append(el('a', { className: 'botao', href: 'lentes.html#' + semAcento(nome).replace(/[^a-z0-9]+/g, '-'), textContent: `Ver as ${d.total} fotos` }));
+    if (d.total) ficha.append(el('a', { className: 'botao', href: 'lentes.html#' + semAcento(nome).replace(/[^a-z0-9]+/g, '-'), textContent: d.total === 1 ? "Ver a foto" : `Ver as ${d.total} fotos` }));
     if (d.relatos.length) d.relatos.slice(0, 6).forEach(r => ficha.append(el('a', { className: 'trecho', href: r.u }, el('strong', { textContent: r.t }), el('span', { textContent: r.x }), el('em', { textContent: 'Diário de ' + r.ano + ' →' }))));
     else ficha.append(el('p', { className: 'nota', textContent: 'Ainda vou contar minha passagem por este país.' }));
     $('.painel').classList.add('com-ficha'); $('.painel').scrollTop = 0;

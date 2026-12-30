@@ -17,7 +17,7 @@ const el = (tag, props = {}, ...filhos) => { const n = Object.assign(document.cr
 album.p.map(([nome], i) => [nome, i]).filter(([, i]) => porPais[i].length).sort((a, b) => a[0].localeCompare(b[0], 'pt')).forEach(([nome, i]) => {
   const a = el('a', { href: '#' + slug(nome), className: 'capa' },
     el('img', { src: `a/${F[porPais[i][Math.floor(porPais[i].length / 3)]][0]}.webp`, alt: '', loading: 'lazy' }),
-    el('span', {}, el('b', { textContent: nome }), el('small', { textContent: porPais[i].length + ' fotos' })));
+    el('span', {}, el('b', { textContent: nome }), el('small', { textContent: porPais[i].length + (porPais[i].length === 1 ? ' foto' : ' fotos') })));
   capas.append(a);
 });
 function abrir() {

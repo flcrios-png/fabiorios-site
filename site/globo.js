@@ -48,7 +48,7 @@ async function iniciar() {
     }
     // países muito pequenos ganham um ponto
     for (const [n, d] of Object.entries(D.paises)) {
-      if (!['Cingapura', 'Vaticano', 'Mônaco', 'Andorra', 'Ilhas Cayman', 'Luxemburgo', 'Montenegro'].includes(n)) continue;
+      if (!['Cingapura', 'Vaticano', 'Mônaco', 'Andorra', 'Ilhas Cayman', 'Luxemburgo', 'Montenegro', 'Bahrein', 'Catar', 'Bahamas', 'Porto Rico'].includes(n)) continue;
       const [x, y] = px(d.c[1], d.c[0]);
       ctx.beginPath(); ctx.arc(x, y, (acesos.has(n) ? 8 : 4) * k, 0, 7); ctx.fillStyle = acesos.has(n) ? '#fff3d6' : '#ffc46b'; ctx.fill();
     }
